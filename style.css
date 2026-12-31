@@ -646,6 +646,20 @@ p {
     gap: 12px;
 }
 
+/* the kicker above a title is a topic, so it sits above body size */
+.feature-row__label .label,
+.section-heading > .label {
+    font-size: 16px;
+    letter-spacing: 0.06em;
+}
+
+.feature-row__content > .tag {
+    min-height: 40px;
+    padding: 0 18px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
 .feature-row__content h2 {
     margin-top: 16px;
     font-size: clamp(26px, 2.7vw, 32px);
@@ -1013,9 +1027,11 @@ p {
     gap: 4px;
 }
 
+/* the middle slot carries the social profiles: icon pills that lighten on hover */
 .footer-nav a {
     display: inline-flex;
     align-items: center;
+    gap: 8px;
     min-height: 36px;
     padding: 0 14px;
     border-radius: var(--r-sm);
@@ -1030,6 +1046,13 @@ p {
 .footer-nav a:focus-visible {
     background: rgba(255, 255, 255, 0.14);
     color: var(--white);
+}
+
+.footer-nav svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    fill: currentColor;
 }
 
 .site-footer__contact {
@@ -1302,6 +1325,94 @@ a.news-row__media:focus-visible img {
     text-decoration-color: var(--orange);
     text-decoration-thickness: 3px;
     text-underline-offset: 6px;
+}
+
+/* ── Homepage news teasers: the two latest stories, kept to one row ── */
+
+.section-heading--row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 32px;
+}
+
+.section-heading--row .text-link {
+    flex: none;
+    margin-bottom: 8px;
+    white-space: nowrap;
+}
+
+.news-teaser-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.card.news-teaser {
+    display: grid;
+    grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    border-radius: var(--r-md);
+}
+
+.news-teaser__media {
+    display: block;
+    min-width: 0;
+}
+
+.news-teaser__media img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    border-radius: var(--r-sm);
+    corner-shape: var(--squircle);
+    object-fit: cover;
+    transition: transform 200ms ease;
+}
+
+.news-teaser__media:hover img,
+.news-teaser__media:focus-visible img {
+    transform: translateY(-3px);
+}
+
+.news-teaser__body {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.news-teaser__body h3 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+}
+
+.news-teaser__title {
+    color: inherit;
+}
+
+.news-teaser__title:hover,
+.news-teaser__title:focus-visible {
+    text-decoration: underline;
+    text-decoration-color: var(--orange);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 5px;
+}
+
+/* the summary stays inside two lines so the pair of cards keeps one height */
+.news-teaser__body p:not(.label-meta) {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--mute);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
 }
 
 /* ── News article page (/news-edutech-asia-2026) ───────────── */
@@ -1658,6 +1769,10 @@ a.news-row__media:focus-visible img {
     .site-nav a.site-nav__contact {
         display: inline-flex;
     }
+
+    .news-teaser-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 @media (max-width: 820px) {
@@ -1813,6 +1928,17 @@ a.news-row__media:focus-visible img {
 }
 
 @media (max-width: 600px) {
+    .card.news-teaser {
+        grid-template-columns: minmax(0, 124px) minmax(0, 1fr);
+        gap: 16px;
+        padding: 16px;
+    }
+
+    /* the text column is narrow beside the thumbnail, so the summary gets a third line */
+    .news-teaser__body p:not(.label-meta) {
+        -webkit-line-clamp: 3;
+    }
+
     .hero__copy {
         gap: 20px;
     }
